@@ -1,0 +1,99 @@
+# 公共配置文件
+spring:
+  application:
+    name: backend-api
+  # todo 默认 local 环境
+  profiles:
+    active: local
+  # 支持 swagger3
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  # session 配置
+  session:
+    # todo 取消注释开启分布式 session（须先配置 Redis）
+    # store-type: redis
+    # 30 天过期
+    timeout: 2592000
+  # 数据库配置
+  # todo 需替换配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/api_db
+    username: root
+    password: 123456
+  # Redis 配置
+  # todo 需替换配置，然后取消注释
+  redis:
+    database: 1
+    host: localhost
+    port: 6379
+    timeout: 5000
+  # 文件上传
+  servlet:
+    multipart:
+      # 大小限制
+      max-file-size: 10MB
+  # 统一配置返回时间格式
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+server:
+  address: 0.0.0.0
+  port: 8082
+  servlet:
+    context-path: /api/api
+    # cookie 30 天过期
+    session:
+      cookie:
+        max-age: 2592000
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete # 全局逻辑删除的实体字段名
+      logic-delete-value: 1 # 逻辑已删除值（默认为 1）
+      logic-not-delete-value: 0 # 逻辑未删除值（默认为 0）
+# 微信相关
+wx:
+  # todo 需替换配置
+  # 微信小程序
+  miniapp:
+    appId: wx26040b7dcfecd5e5
+    appSecret: a594b291f8b9243e0af6efd21a6f10c5
+# 对象存储服务配置
+# todo 需替换配置
+file:
+  # 当前使用的对象存储服务
+  use: minio # value： minio | cos
+  # MinIO自搭建对象存储服务
+  minio:
+    client:
+      endpoint: https://xxxxx #存储服务域名
+      accessKey: AKIxxxxxxxxxxxxxxxxBwSm
+      secretKey: AKIxxxxxxxxxxxxxxxxBwSm
+      bucket: xxxx40   #存储桶名称
+      urlPrefix: https://xxxxxxx  # 访问路径前缀
+  # 腾讯云对象存储服务
+  cos:
+    client:
+      endpoint: https://xxxxxx #存储服务域名
+      accessKey: AKIxxxxxxxxxxxxxxxxBwSm
+      secretKey: AKIxxxxxxxxxxxxxxxxBwSm
+      bucket: xxxx40   #存储桶名称
+      urlPrefix: https://xxxxxxx
+      region: xxxxxx
+api:
+  privateKey: MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAK66cohrI3CqUQhBuzWc3fOpfTfV2jXGnQyCGx4nYRh5oZfBBBQG+jOtlNxlvVuk4xc++dtzGyYTatsAun0uG8pcglnpThTPCu66LsK70W3r6DDjRGSnq3dr6Lbn4yToCDxxSZuUydxlxfRJiDuZ2/+1AnnPhd2qG6stMx+VS2qpAgMBAAECgYABB/mRz51GjazCnAiWApexO0A8IvC+GweOYNPL5GKEw+OM5dDyOF3SOI80ttNFhR1TshWvNEo2IQytykXveUUBn4CLXVsqradVVOApzSru1UkjG2FVJ0plH0po3WjGbBIiKHFxZKiRuKHG+O0Wq6E5zve3i1yrLduH51WkdIdE4QJBAOrdtvx/zZUeJauXPh1SW150ydetwxWE7vVDz6hcY0/2x9BP/mTCf4nPklUvlCgHjgovEBc0xkE8a37jsMUZ9okCQQC+c2wLNHbWMMmLN4H5GsjTikpz1QL0WLrY7xlSwfOpE0yNKVexuztMzKjh6R1gTY7RuS1XuMo1BZ0BnXvF1MshAkEAh6IIpaLMv3vMd159UYOZHmBFnBdN3OSK9vr1Nh48gBZc6BD6MYgdDSHhOO6kGcXbIkhxe2VPxKa20W1+TSUkOQJALvhCZkULJeokWqxW5ru/WcSadhTLxL15X3UgdrOUx1cWIx5WHWRCzL8Qy551e0HFfl3AHAlb/VWkEjjnxLOlYQJBAJAlPGFFekdxDfj5hHeXej43baZ305FJYWWCqdnpNM6M/V7ra20xg5YpQCmqk/GXqHI0OJ7xdcHq7MPWHArn4MA=
+
+#对  私
+#  MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAJ3YOQDgf7cPrbZ0KHycY1p1yZYGn/r3Z4VpCVFYnxV8yprwsn3AoTcvZ6H/aBzIMa6lq/vKtJl8CnUPB8nRPDQhJlGJq4aGNH0+cUbdR8gZvcSu28TjmNmkXFFYFEGo1OFY27xImw3IbczOA87PyqZnfeJ9UTt35wMaPj6Oxsv3AgMBAAECgYA00qNg88BJ1ulfYcgay4tEPp7ToivvpNP0BY6ktm+mlTiIWXyiMNDC0w5vXDXPS/+0XqULgm6l3qjxO7Jzi54FnSc9q/MsyvvMY9GlCpzoTZBDrydyP/P5ROITc6B2I63/SYla3/ydmMgT4jdFsGfmWqQB+Kcdcw9ZryVXb4BqQQJBANcwzi4K6hEDUzz7GRJz626nINJ4A4wFrlg9SEtexn8plKs9hwR0XOp5Gc48mKqUfcvw+NUzNFx+xq21L091EZ8CQQC7x1nES8RmJqqMD0+voaLuUKkwuLbYCgbqgCVqyjDUvSWmp1q+EGbBCQxWKgIXC8der6SMUv8BHIsRLMU79ZapAkEAvt3SMrKJlBd/8BnDzkM1MotYqHW8p6iuUCPjCL8Cju3BqPVE2aWgeHR7eBr1Sm+0+Hw/KVNmgRgNfyuyz+ZFfwJADeY0o84D7JfCGfnsKRDq0X8Q9vVFO3qKhoMTwfLTaHvTtKFAmz71jCZSTnJvkyshB8YyhNyD2Z42QQAyXTzReQJBAJ+Q5TZP5UXtALUQvbRk0eiKdxWsNguA2+mXYS4mEiPcJAyzznQ1kBzXWA0xKuH+Hnm2XN9Q59IQxHxavTQzgho=
+
+#my公
+#  MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCVnCbocJddtVrrC9GG8KyOVzHWkgzKr2j5wRTs5PF4wHA8QwT1dB+ksX5W3vUC0+T0Hw58FZMLcLh2ZOS+nasdc83eIPPstsz0XSojdQ2sZEF0gN/n1Cy1ZQq5h3OcXz9Av6Z3NI6/1xw2iMozUTKPA1xMv3j/4fBbPwUhUD1gcwIDAQAB
